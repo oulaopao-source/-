@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMiniz 攻略指南</title>
+<style>
+  :root {
+    --bg: #0f0f1a;
+    --surface: #1a1a2e;
+    --text: #e0e0e0;
+    --muted: #8888aa;
+    --accent: #ff6ec7;
+    --accent2: #7c5cfc;
+    --green: #a6e3a1;
+    --peach: #fab387;
+    --yellow: #f9e2af;
+    --border: #2a2a45;
+    --card: #12121f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 48px 20px 32px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1f3d 50%, #1a1a2e 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-size: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  /* Nav */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background: rgba(15,15,26,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+  }
+  nav button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  nav button:hover { border-color: var(--accent2); color: var(--text); }
+  nav button.active {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: #fff;
+  }
+
+  /* Content */
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+  section { display: none; animation: fadeIn 0.3s ease; }
+  section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent2);
+    display: inline-block;
+    letter-spacing: 2px;
+  }
+  h3 {
+    font-size: 17px;
+    color: var(--peach);
+    margin: 24px 0 10px;
+    letter-spacing: 1px;
+  }
+  p, li { font-size: 14px; line-height: 1.85; color: var(--text); }
+  ul { padding-left: 20px; margin: 8px 0 16px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--accent2); }
+
+  /* Cards */
+  .tip-card {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--peach);
+  }
+  .tip-card strong { color: var(--accent); }
+
+  .combo-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 13px;
+  }
+  .combo-table th, .combo-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .combo-table th {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .combo-table td:first-child {
+    font-family: "Consolas", monospace;
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-right: 4px;
+  }
+  .tag-green { background: rgba(166,227,161,0.15); color: var(--green); }
+  .tag-yellow { background: rgba(249,226,175,0.15); color: var(--yellow); }
+  .tag-pink { background: rgba(255,110,199,0.15); color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 26px; }
+    nav { gap: 2px; padding: 10px; }
+    nav button { padding: 6px 12px; font-size: 12px; }
+    main { padding: 20px 14px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>SMiniz 攻略指南</h1>
+  <p>K-POP × 三消 Puzzle — 从入门到精通</p>
+</div>
+
+<nav id="nav">
+  <button class="active" data-section="basics">基础机制</button>
+  <button data-section="levels">关卡攻略</button>
+  <button data-section="boosters">道具图鉴</button>
+  <button data-section="collect">收集系统</button>
+  <button data-section="f2p">无氪指南</button>
+</nav>
+
+<main>
+  <!-- ====== 基础机制 ====== -->
+  <section id="basics" class="active">
+    <h2>基础机制</h2>
+    <p>SMiniz 的核心是<strong>交换相邻棋子、凑出 3 个或以上同色连线</strong>来消除得分。与一般三消不同的是，它有一套独特的<strong>特殊棋子</strong>和<strong>组合技系统</strong>。</p>
+
+    <h3>特殊棋子</h3>
+    <table class="combo-table">
+      <tr><th>棋子</th><th>触发条件</th><th>效果</th></tr>
+      <tr><td>💣</td><td>4 个一线消除</td><td>炸掉周围 3×3 区域</td></tr>
+      <tr><td>🎯</td><td>L 型或 T 型 5 个消除</td><td>消除一整行 + 一整列（十字）</td></tr>
+      <tr><td>🌈</td><td>5 个一线消除</td><td>消除场上所有该颜色棋子</td></tr>
+      <tr><td>⭐</td><td>SMiniz 专属棋子</td><td>特定关卡必需；收集后可触发全屏特效</td></tr>
+    </table>
+
+    <div class="tip-card"><strong>核心技巧：</strong>两个特殊棋子相邻时可以<strong>交换组合</strong>，触发更强的连锁效果。💣+🎯 = 三行三列同时消除，🌈+💣 = 全屏该色变炸弹后引爆。</div>
+
+    <h3>操作要点</h3>
+    <ul>
+      <li><strong>优先从底部消除</strong> — 上方棋子下落时可能自然形成新的连消</li>
+      <li><strong>先看目标再看棋盘</strong> — 每关开头扫一眼目标，再规划消除顺序</li>
+      <li><strong>保留特殊棋子</strong> — 不要见到就点，留到关键时刻或组合使用</li>
+      <li><strong>移动次数是最宝贵的资源</strong> — 每一步都要产生价值</li>
+    </ul>
+  </section>
+
+  <!-- ====== 关卡攻略 ====== -->
+  <section id="levels">
+    <h2>关卡攻略</h2>
+
+    <h3>常见关卡目标</h3>
+    <table class="combo-table">
+      <tr><th>目标类型</th><th>策略</th></tr>
+      <tr><td>🎯 消除指定颜色</td><td>优先制造该色的 🌈 彩虹棋；底部消除增加该色出现概率</td></tr>
+      <tr><td>📊 达到目标分数</td><td>多制造特殊棋子组合，连击加分远高于普通消除</td></tr>
+      <tr><td>🧱 清除障碍物</td><td>先清除障碍周围的棋子，暴露缺口；💣炸弹最有效</td></tr>
+      <tr><td>⭐ 收集专属棋子</td><td>优先让专属棋子落到底部，再通过竖排消除运出棋盘</td></tr>
+      <tr><td>⏱ 限时关卡</td><td>不要犹豫，看到可消除的立刻操作；特殊棋子直接引爆别攒</td></tr>
+    </table>
+
+    <h3>障碍物应对</h3>
+    <ul>
+      <li><strong>冰块：</strong>需要相邻消除 1-3 次才能打碎；炸弹范围伤害最有效</li>
+      <li><strong>锁链：</strong>需要同一行/列的消除才能解除；🎯十字棋是克星</li>
+      <li><strong>巧克力：</strong>每回合会扩散；优先消灭，不给它蔓延的机会</li>
+      <li><strong>传送门：</strong>棋子从一端传到另一端；利用传送路径规划长连线</li>
+    </ul>
+
+    <div class="tip-card"><strong>卡关怎么办：</strong>不要硬刚。退出来做每日任务攒道具，升级后再回来。部分关卡设计就是"数值检测"，没道具极难通过。</div>
+  </section>
+
+  <!-- ====== 道具图鉴 ====== -->
+  <section id="boosters">
+    <h2>道具图鉴</h2>
+
+    <h3>局内道具</h3>
+    <table class="combo-table">
+      <tr><th>道具</th><th>效果</th><th>使用建议</th></tr>
+      <tr><td>🔨 锤子</td><td>敲掉任意 1 个棋子/障碍</td><td><span class="tag tag-green">常用</span> 清除卡位障碍或收集最后 1 个目标棋子</td></tr>
+      <tr><td>🔄 洗牌</td><td>重新排列全部棋子</td><td><span class="tag tag-yellow">省着用</span> 无路可走时的救命稻草</td></tr>
+      <tr><td>⏳ +5步</td><td>额外增加 5 步</td><td><span class="tag tag-green">高价值</span> 差一点过关时用，别开场就用</td></tr>
+      <tr><td>💥 开局炸弹</td><td>开局自带一个炸弹</td><td><span class="tag tag-pink">冲分关卡</span> 高难关卡开局就制造优势</td></tr>
+    </table>
+
+    <h3>道具获取途径</h3>
+    <ul>
+      <li>每日签到 &amp; 每日任务奖励</li>
+      <li>活动商店兑换（优先换锤子和 +5步）</li>
+      <li>关卡首次通关奖励</li>
+      <li>好友赠送 / 公会奖励</li>
+    </ul>
+
+    <div class="tip-card"><strong>省道具原则：</strong>先裸打 2-3 次试试关卡节奏，判断到底是策略问题还是数值不够。确定差一点而非差很多时再上道具。</div>
+  </section>
+
+  <!-- ====== 收集系统 ====== -->
+  <section id="collect">
+    <h2>收集系统</h2>
+
+    <h3>小卡（Photocard）</h3>
+    <ul>
+      <li>共 <strong>720 张</strong>小卡，分为真人照片卡和插画卡</li>
+      <li>通过<strong>抽卡（Gacha）</strong> 和活动奖励获取</li>
+      <li>卡面复刻真实专辑概念，各组合独立卡池</li>
+      <li>重复卡片可分解为素材，用于升级其他卡片</li>
+    </ul>
+
+    <h3>My Room 装饰</h3>
+    <ul>
+      <li>用收集到的小卡和装饰品<strong>自由布置</strong>个人空间</li>
+      <li>装饰品来源：活动奖励、成就系统、商店购买</li>
+      <li>部分限定装饰只在特定活动期间可获得</li>
+    </ul>
+
+    <h3>Photo Deco</h3>
+    <ul>
+      <li>给卡片<strong>添加贴纸和滤镜</strong>，创作独一无二的卡面</li>
+      <li>完成的作品可以分享到游戏社区</li>
+      <li>参与社区活动有机会获得限定奖励</li>
+    </ul>
+
+    <h3>角色换装</h3>
+    <ul>
+      <li>基于真实团体舞台服装设计的<strong>角色外观</strong></li>
+      <li>通过活动通行证和限定卡池获取</li>
+    </ul>
+
+    <div class="tip-card"><strong>收集建议：</strong>确定你的<strong>本命（Bias）</strong>后专注该成员的卡池。资源有限，分散抽卡很难毕业。活动限定卡优先级最高 — 错过了可能要等复刻。</div>
+  </section>
+
+  <!-- ====== 无氪指南 ====== -->
+  <section id="f2p">
+    <h2>无氪指南</h2>
+
+    <h3>资源效率金字塔</h3>
+    <ol>
+      <li><strong>每日任务</strong> — 必做，投入 10 分钟回报最稳定</li>
+      <li><strong>活动通行证免费档</strong> — 能拿多少拿多少，别强求付费档</li>
+      <li><strong>每日签到</strong> — 别断签，月末奖励通常最好</li>
+      <li><strong>限时活动</strong> — 优先换道具，其次换抽卡券，最后换装饰</li>
+      <li><strong>主线关卡</strong> — 不急着推，等有道具 buff 时集中冲</li>
+    </ol>
+
+    <h3>抽卡策略</h3>
+    <table class="combo-table">
+      <tr><th>策略</th><th>说明</th></tr>
+      <tr><td>🎫 攒井</td><td>存够保底所需的抽卡券再下池，避免"抽一半没出货"的尴尬</td></tr>
+      <tr><td>🎯 只抽本命</td><td>除非强度榜发生重大变化，否则只投入本命成员的卡池</td></tr>
+      <tr><td>📅 等限定</td><td>常驻卡早晚能歪出来；限定卡错过了就是错过了</td></tr>
+      <tr><td>🚫 不追强度</td><td>三消游戏核心是操作，卡牌数值影响有限，别被"人权卡"绑架</td></tr>
+    </table>
+
+    <h3>每日清单</h3>
+    <ul>
+      <li>✅ 签到</li>
+      <li>✅ 完成 5 个每日任务</li>
+      <li>✅ 赠送/收取好友体力</li>
+      <li>✅ 清空免费体力</li>
+      <li>✅ 查看活动页是否有新奖励</li>
+      <li>✅ 有活动代币时清空活动商店高优先级道具</li>
+    </ul>
+
+    <div class="tip-card"><strong>心态最重要：</strong>SMiniz 本质是<strong>粉丝向游戏</strong>。不花钱也能体验大部分内容，放平心态享受收集和装饰的过程，比单纯追求全图鉴更快乐。</div>
+  </section>
+</main>
+
+<script>
+const nav = document.getElementById('nav');
+const sections = document.querySelectorAll('section');
+
+nav.addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  const targetId = e.target.dataset.section;
+
+  nav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+
+  sections.forEach(s => s.classList.remove('active'));
+  document.getElementById(targetId).classList.add('active');
+});
+</script>
+</body>
+</html>
